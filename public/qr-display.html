@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attendify QR Display</title>
+    <link rel="stylesheet" href="/public/qr-display.css" />
+  </head>
+  <body>
+    <main class="display-shell">
+      <section class="qr-panel" aria-live="polite">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Attendify</p>
+            <h1>QR Absensi</h1>
+          </div>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Memuat</span>
+          </div>
+        </header>
+
+        <div class="qr-stage">
+          <div class="qr-frame">
+            <img id="qrImage" alt="QR absensi aktif" />
+            <div class="qr-loading" id="qrLoading">Memuat QR</div>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <div>
+            <span class="meta-label">Kadaluarsa</span>
+            <strong id="expiresAt">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Refresh</span>
+            <strong id="countdown">-</strong>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/public/qr-display.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id           String       @id @default(cuid())
+  employeeCode String       @unique
+  name         String
+  email        String?      @unique
+  position     String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  attendances  Attendance[]
+}
+
+model QrCode {
+  id        String       @id @default(cuid())
+  code      String       @unique
+  title     String
+  location  String?
+  isActive  Boolean      @default(true)
+  expiresAt DateTime?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  checkIns  Attendance[] @relation("QrCodeIn")
+  checkOuts Attendance[] @relation("QrCodeOut")
+}
+
+model Attendance {
+  id               String    @id @default(cuid())
+  employeeId       String
+  date             String
+  checkInAt        DateTime?
+  checkOutAt       DateTime?
+  totalWorkMinutes Int?
+  qrCodeInId       String?
+  qrCodeOutId      String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  employee         Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  qrCodeIn         QrCode?   @relation("QrCodeIn", fields: [qrCodeInId], references: [id], onDelete: SetNull)
+  qrCodeOut        QrCode?   @relation("QrCodeOut", fields: [qrCodeOutId], references: [id], onDelete: SetNull)
+
+  @@unique([employeeId, date])
+  @@index([date])
+  @@index([employeeId, date])
+}
